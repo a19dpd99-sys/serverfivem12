@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markus Wiki | Легковые Автомобили</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .vehicle-card {
+            background-color: var(--card-bg-color);
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.2);
+        }
+
+        .vehicle-img {
+            width: 100%;
+            height: 160px;
+            background-color: #2a2a2a;
+            /* Placeholder color */
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .vehicle-info {
+            padding: 1rem;
+        }
+
+        .vehicle-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .vehicle-price {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .breadcrumbs {
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #333;
+            color: #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Markus Wiki</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="vehicles.html">Транспорт</a></li>
+                <li><a href="#">Недвижимость</a></li>
+                <li><a href="#">Бизнесы</a></li>
+                <li><a href="crafting.html">Крафт</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> &gt; <a href="vehicles.html">Транспорт</a> &gt; <span>Легковые</span>
+        </div>
+
+        <section class="hero" style="padding: 1rem 0 3rem 0; text-align: left;">
+            <h1>Легковые Автомобили</h1>
+            <p>Самый популярный вид транспорта.</p>
+        </section>
+
+        <section class="vehicle-grid">
+            <!-- Example Vehicles -->
+            <a href="vehicle_detail.html?id=1" class="vehicle-card"
+                onclick="localStorage.setItem('currentVehicle', '1')">
+                <div class="vehicle-img">Изображение</div>
+                <div class="vehicle-info">
+                    <div class="badges"><span class="badge">Sedan</span></div>
+                    <div class="vehicle-name">Annis Elegy RH8</div>
+                    <div class="vehicle-price">$ 95,000</div>
+                </div>
+            </a>
+
+            <a href="vehicle_detail.html?id=2" class="vehicle-card"
+                onclick="localStorage.setItem('currentVehicle', '2')">
+                <div class="vehicle-img">Изображение</div>
+                <div class="vehicle-info">
+                    <div class="badges"><span class="badge">Sports</span></div>
+                    <div class="vehicle-name">Bravado Banshee</div>
+                    <div class="vehicle-price">$ 240,000</div>
+                </div>
+            </a>
+
+            <a href="vehicle_detail.html?id=3" class="vehicle-card"
+                onclick="localStorage.setItem('currentVehicle', '3')">
+                <div class="vehicle-img">Изображение</div>
+                <div class="vehicle-info">
+                    <div class="badges"><span class="badge">Super</span></div>
+                    <div class="vehicle-name">Grotti Turismo R</div>
+                    <div class="vehicle-price">$ 1,500,000</div>
+                </div>
+            </a>
+
+            <a href="vehicle_detail.html?id=4" class="vehicle-card"
+                onclick="localStorage.setItem('currentVehicle', '4')">
+                <div class="vehicle-img">Изображение</div>
+                <div class="vehicle-info">
+                    <div class="badges"><span class="badge">SUV</span></div>
+                    <div class="vehicle-name">Gallivanter Baller</div>
+                    <div class="vehicle-price">$ 80,000</div>
+                </div>
+            </a>
+
+            <a href="vehicle_detail.html?id=5" class="vehicle-card"
+                onclick="localStorage.setItem('currentVehicle', '5')">
+                <div class="vehicle-img">Изображение</div>
+                <div class="vehicle-info">
+                    <div class="badges"><span class="badge">Coupe</span></div>
+                    <div class="vehicle-name">Ubermacht Sentinel</div>
+                    <div class="vehicle-price">$ 130,000</div>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Markus Wiki. Все права защищены.</p>
+    </footer>
+
+</body>
+
+</html>

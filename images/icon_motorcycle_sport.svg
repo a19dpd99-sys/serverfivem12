@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Sportbike Frame (leaning forward) -->
+  <path d="M 20 75 L 45 40 L 75 40 L 85 55" stroke="#ff4fa1" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+  <!-- Windshield/Cockpit -->
+  <path d="M 65 40 L 80 30 L 90 35" stroke="#ff4fa1" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glow)" />
+  <!-- Wheels -->
+  <circle cx="25" cy="75" r="16" stroke="#ff4fa1" stroke-width="4" fill="none" filter="url(#glow)" />
+  <circle cx="75" cy="75" r="16" stroke="#ff4fa1" stroke-width="4" fill="none" filter="url(#glow)" />
+  <!-- Highlights -->
+  <circle cx="25" cy="75" r="16" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.6" />
+  <circle cx="75" cy="75" r="16" stroke="#fff" stroke-width="1.2" fill="none" opacity="0.6" />
+  <path d="M 45 40 L 75 40" stroke="#fff" stroke-width="1" fill="none" opacity="0.4" />
+</svg>

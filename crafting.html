@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Markus Wiki | Крафт</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="js/data.js"></script>
+    <style>
+        .craft-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+
+        .craft-table th,
+        .craft-table td {
+            text-align: left;
+            padding: 1.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .craft-table th {
+            background-color: #222;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .craft-table tr:hover {
+            background-color: rgba(255, 20, 147, 0.05);
+        }
+
+        .recipe-items {
+            color: var(--text-muted);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body class="crafting-bg">
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo_icon.svg" alt="M">Markus Wiki</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="vehicles.html">Транспорт</a></li>
+                <li><a href="catalog.html?type=properties.apartments">Недвижимость</a></li>
+                <li><a href="catalog.html?type=businesses.stores">Бизнесы</a></li>
+                <li><a href="crafting.html">Крафт</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> &gt; <span>Крафт</span>
+        </div>
+
+        <section class="hero">
+            <h1>Каталог Крафта</h1>
+            <p>Рецепты предметов для фракций и мастерской.</p>
+        </section>
+
+        <table class="craft-table">
+            <thead>
+                <tr>
+                    <th>Предмет</th>
+                    <th>Фракция / Тип</th>
+                    <th>Рецепт</th>
+                    <th>Время</th>
+                </tr>
+            </thead>
+            <tbody id="craft-body">
+                <!-- JS Injection -->
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Markus Wiki. Все права защищены.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('craft-body');
+            const items = siteData.crafting;
+
+            tbody.innerHTML = items.map(item => `
+                <tr>
+                    <td style="font-weight: 700; color: #fff;">${item.item}</td>
+                    <td>${item.faction}</td>
+                    <td class="recipe-items">${item.recipe}</td>
+                    <td>${item.time}</td>
+                </tr>
+            `).join('');
+        });
+    </script>
+</body>
+
+</html>

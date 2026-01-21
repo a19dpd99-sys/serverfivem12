@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Sport Car Silhouette -->
+  <path d="M 10 75 L 15 65 L 40 55 L 75 55 L 90 75 Z" stroke="#ff4fa1" stroke-width="3" fill="none" stroke-linejoin="round" filter="url(#glow)" />
+  <path d="M 40 55 L 55 35 L 75 35 L 82 55" stroke="#ff4fa1" stroke-width="3" fill="none" stroke-linejoin="round" filter="url(#glow)" />
+  <!-- Wheels -->
+  <circle cx="28" cy="75" r="10" stroke="#ff4fa1" stroke-width="3" fill="none" filter="url(#glow)" />
+  <circle cx="72" cy="75" r="10" stroke="#ff4fa1" stroke-width="3" fill="none" filter="url(#glow)" />
+  <!-- Highlights -->
+  <path d="M 58 40 L 72 40 L 78 52" stroke="#fff" stroke-width="1" fill="none" opacity="0.5" />
+</svg>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markus Wiki | Детали Транспорта</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .vehicle-hero-img {
+            width: 100%;
+            height: 400px;
+            background-color: #2a2a2a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 1.2rem;
+            border: 1px solid #333;
+        }
+
+        .stats-card {
+            background-color: var(--card-bg-color);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #333;
+        }
+
+        .vehicle-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .vehicle-price-large {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2rem;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid #333;
+        }
+
+        .specs-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .specs-table td {
+            padding: 1rem 0;
+            color: #ccc;
+        }
+
+        .specs-table td:nth-child(2) {
+            text-align: right;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .description-box h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .description-box p {
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .breadcrumbs {
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="transport-bg">
+
+    <header>
+        <a href="index.html" class="logo"><img src="images/logo_icon.svg" alt="M">Markus Wiki</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="vehicles.html">Транспорт</a></li>
+                <li><a href="catalog.html?type=properties.apartments">Недвижимость</a></li>
+                <li><a href="catalog.html?type=businesses.stores">Бизнесы</a></li>
+                <li><a href="crafting.html">Крафт</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> &gt; <a href="vehicles.html">Транспорт</a> &gt; <a
+                href="vehicles_cars.html">Легковые</a> &gt; <span id="bread-name">...</span>
+        </div>
+
+        <div class="detail-container">
+            <div class="vehicle-view">
+                <div class="vehicle-hero-img" id="v-image">Изображение Транспорта</div>
+            </div>
+
+            <div class="info-view">
+                <h1 class="vehicle-title" id="v-name">Загрузка...</h1>
+                <div class="vehicle-price-large" id="v-price">--</div>
+
+                <div class="stats-card">
+                    <table class="specs-table">
+                        <tr>
+                            <td>Скорость</td>
+                            <td id="v-speed">-- км/ч</td>
+                        </tr>
+                        <tr>
+                            <td>Разгон</td>
+                            <td id="v-accel">-- сек</td>
+                        </tr>
+                        <tr>
+                            <td>Багажник</td>
+                            <td id="v-trunk">-- кг</td>
+                        </tr>
+                        <tr>
+                            <td>Бак</td>
+                            <td id="v-fuel">-- л</td>
+                        </tr>
+                        <tr>
+                            <td>Привод</td>
+                            <td id="v-drive">--</td>
+                        </tr>
+                        <tr>
+                            <td>Тип топлива</td>
+                            <td id="v-fueltype">--</td>
+                        </tr>
+                    </table>
+
+                    <div class="description-box">
+                        <h3>Описание</h3>
+                        <p id="v-desc">Описание отсутствует.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Markus Wiki. Все права защищены.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            // Helper to find vehicle across all categories
+            let data = null;
+            if (typeof siteData !== 'undefined' && siteData.vehicles) {
+                for (const category in siteData.vehicles) {
+                    const found = siteData.vehicles[category].find(v => v.id === id);
+                    if (found) {
+                        data = found;
+                        break;
+                    }
+                }
+            } else {
+                console.error('siteData is not loaded');
+            }
+
+            if (data) {
+                document.getElementById('v-name').textContent = data.name;
+                document.getElementById('bread-name').textContent = data.name;
+                document.getElementById('v-price').textContent = data.price;
+                document.getElementById('v-speed').textContent = data.speed;
+                document.getElementById('v-accel').textContent = data.accel;
+                document.getElementById('v-trunk').textContent = data.trunk;
+                document.getElementById('v-fuel').textContent = data.fuel;
+                document.getElementById('v-drive').textContent = data.drive;
+                document.getElementById('v-fueltype').textContent = data.fueltype;
+                document.getElementById('v-desc').textContent = data.desc;
+                document.title = `Markus Wiki | ${data.name}`;
+
+                // Update Image
+                const imgContainer = document.getElementById('v-image');
+                imgContainer.innerHTML = `<img src="${data.image}" alt="${data.name}" style="width:100%; height:100%; object-fit:contain;" onerror="this.src='https://placehold.co/600x400?text=No+Image'">`;
+                imgContainer.style.background = 'none';
+                imgContainer.style.border = 'none';
+
+            } else {
+                document.querySelector('.detail-container').innerHTML = '<h2 style="text-align:center; grid-column: 1/-1;">Транспорт не найден или данных нет</h2>';
+            }
+        });
+    </script>
+</body>
+
+</html>
